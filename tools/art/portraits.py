@@ -259,6 +259,23 @@ def portrait(rid):
     return c
 
 
+# Santa hat drawn over any portrait during the holiday event (16x16 bust coordinates)
+SANTA = [
+    "......oooo......",
+    ".....oRRRRoo....",
+    "....oRRRRRRrro..",
+    "...oRRRRRRRrrWWo",
+    "..oWWWWWWWWWWoWo",
+]
+
+
+def santa(c):
+    out = Canvas(c.w, c.h)
+    out.paste(c, 0, 0)
+    out.blit(SANTA, 1, 1, keyed({"o": "ink", "R": "r2", "r": "r1", "W": "cloud"}))
+    return out
+
+
 def portraits():
     out = {"rival_" + k: portrait(k) for k in RIVALS}
     for i in range(len(FIELD)):
@@ -267,6 +284,8 @@ def portraits():
     pal = dict(BASE)
     pal.update({"H": "d1", "h": "d0", "A": "r2", "a": "r1", "C": "n2", "c": "n1", "k": "y3"})
     out["you"] = _framed(FIELD_SHAPES["cap"], pal, ("y2", "y3"))
+    for k in list(out):
+        out[k + "_xmas"] = santa(out[k])
     return out
 
 

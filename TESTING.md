@@ -34,7 +34,10 @@ Write down anything that feels wrong, even small things. "This felt slow" counts
 
 ## 2c. Events & acts
 - [ ] EVENTS tab: shows "EVENTS!" when there's a new event you can enter. Rows show requirements (red), win %, duration and reward
-- [ ] Entering: the shooter packs up (sign on the deck), a progress panel shows on the range, and shooting/setup pause
+- [ ] Entering opens the scope minigame: the view sways, click or SPACE fires, each shot auto-fires after 5s, holes show on the paper
+- [ ] "Beat <rival> (about N)" shows the score to beat; AUTO-FINISH plays out the remaining shots instantly
+- [ ] Random clicking scores about the shown Win %; well-timed shots do better. Higher Steadiness = less sway
+- [ ] Quitting mid-match: on reload the event finishes in the background (progress panel) as before
 - [ ] Result card: place, leaderboard with portraits, rewards (first win = double rep), a rival quote; auto-closes after 9s or on NICE
 - [ ] Cooldown: the same event shows "Next one in 3:00", and repeat wins pay half cash and +1 rep
 - [ ] At the act's record cap, the range panel says "Win the X to go further"
@@ -110,6 +113,16 @@ Each act is a new season at a new range. Preview any act without touching your s
 - [ ] Events, shop, record and rivals stay with your real act; the Angle Indicator only shows at Alpine Ridge
 - [ ] Winning an act's final always takes you to the new act's range
 - [ ] Quitting and reopening keeps the range you were visiting
+## 2m. Holiday event (Dec 1 – Jan 6; preview any time with `godot --path . -- --holiday --act=2`)
+- [ ] GIFTS button (top left) and a Holiday Village row in TRAVEL appear only during the event, from any act
+- [ ] Holiday Village: dusk sky, snowy village with lit windows, lights on the deck, a snowman, gentle snowfall, Jingle Bells music
+- [ ] Target button offers Gifts and Ornaments only at the village; gift hits sometimes pop "+1 PRESENT", ornaments shatter into glitter
+- [ ] Holiday Cup (top of EVENTS): three events matched to your act, paying cash and Presents; still open after winning the game
+- [ ] Portraits wear Santa hats during the event
+- [ ] Holiday shop: 10 festive cosmetics with icons; hovering one previews it on your shooter at 2x; buying equips it and it stays in the Locker after the event
+- [ ] Treats: Hot Cocoa (+50% XP for 10 min, stacks to 1 hour, shows as COCOA on the GIFTS button) and Gift Card (about 5 minutes of income)
+- [ ] After Jan 6 everything holiday disappears, and a player left in the village wakes up at their own range
+
 ## 3. Upgrades (F2 to afford them, F3 for +10 rep)
 - [ ] Scope: Hit % goes up at long distance
 - [ ] Bipod: Hit % goes up with each level

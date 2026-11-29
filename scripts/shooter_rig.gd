@@ -6,6 +6,8 @@ extends Node2D
 signal animation_finished
 
 const ANIMS := ["idle", "fire", "bolt"]
+## Empty rows above the head in the sprite sheets (room for tall hats); see tools/art/shooter.py.
+const HEADROOM := 4
 
 var animation := "shooter_idle"
 var _layers: Array[AnimatedSprite2D] = []
@@ -16,6 +18,7 @@ func _ready() -> void:
 	for i in 4:
 		var a := AnimatedSprite2D.new()
 		a.centered = false
+		a.offset = Vector2(0, -HEADROOM)
 		add_child(a)
 		_layers.append(a)
 	_layers[0].animation_finished.connect(func(): animation_finished.emit())

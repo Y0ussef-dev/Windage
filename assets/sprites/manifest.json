@@ -2,7 +2,7 @@
  "shooter_idle": {
   "file": "res://assets/sprites/shooter_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -10,7 +10,7 @@
  "shooter_fire": {
   "file": "res://assets/sprites/shooter_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -18,7 +18,7 @@
  "shooter_bolt": {
   "file": "res://assets/sprites/shooter_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -26,7 +26,7 @@
  "body_default_idle": {
   "file": "res://assets/sprites/body_default_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -34,7 +34,7 @@
  "body_default_fire": {
   "file": "res://assets/sprites/body_default_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -42,7 +42,7 @@
  "body_default_bolt": {
   "file": "res://assets/sprites/body_default_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -50,7 +50,7 @@
  "arms_default_idle": {
   "file": "res://assets/sprites/arms_default_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -58,7 +58,7 @@
  "arms_default_fire": {
   "file": "res://assets/sprites/arms_default_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -66,7 +66,7 @@
  "arms_default_bolt": {
   "file": "res://assets/sprites/arms_default_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -74,7 +74,7 @@
  "body_club_idle": {
   "file": "res://assets/sprites/body_club_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -82,7 +82,7 @@
  "body_club_fire": {
   "file": "res://assets/sprites/body_club_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -90,7 +90,7 @@
  "body_club_bolt": {
   "file": "res://assets/sprites/body_club_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -98,7 +98,7 @@
  "arms_club_idle": {
   "file": "res://assets/sprites/arms_club_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -106,7 +106,7 @@
  "arms_club_fire": {
   "file": "res://assets/sprites/arms_club_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -114,7 +114,7 @@
  "arms_club_bolt": {
   "file": "res://assets/sprites/arms_club_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -122,7 +122,7 @@
  "body_pro_idle": {
   "file": "res://assets/sprites/body_pro_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -130,7 +130,7 @@
  "body_pro_fire": {
   "file": "res://assets/sprites/body_pro_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -138,7 +138,7 @@
  "body_pro_bolt": {
   "file": "res://assets/sprites/body_pro_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -146,7 +146,7 @@
  "arms_pro_idle": {
   "file": "res://assets/sprites/arms_pro_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -154,7 +154,7 @@
  "arms_pro_fire": {
   "file": "res://assets/sprites/arms_pro_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -162,7 +162,7 @@
  "arms_pro_bolt": {
   "file": "res://assets/sprites/arms_pro_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -170,7 +170,7 @@
  "body_hunter_idle": {
   "file": "res://assets/sprites/body_hunter_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -178,7 +178,7 @@
  "body_hunter_fire": {
   "file": "res://assets/sprites/body_hunter_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -186,7 +186,7 @@
  "body_hunter_bolt": {
   "file": "res://assets/sprites/body_hunter_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -194,7 +194,7 @@
  "arms_hunter_idle": {
   "file": "res://assets/sprites/arms_hunter_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -202,7 +202,7 @@
  "arms_hunter_fire": {
   "file": "res://assets/sprites/arms_hunter_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -210,7 +210,7 @@
  "arms_hunter_bolt": {
   "file": "res://assets/sprites/arms_hunter_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -218,7 +218,7 @@
  "body_arctic_idle": {
   "file": "res://assets/sprites/body_arctic_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -226,7 +226,7 @@
  "body_arctic_fire": {
   "file": "res://assets/sprites/body_arctic_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -234,7 +234,7 @@
  "body_arctic_bolt": {
   "file": "res://assets/sprites/body_arctic_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -242,7 +242,7 @@
  "arms_arctic_idle": {
   "file": "res://assets/sprites/arms_arctic_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -250,7 +250,7 @@
  "arms_arctic_fire": {
   "file": "res://assets/sprites/arms_arctic_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -258,7 +258,151 @@
  "arms_arctic_bolt": {
   "file": "res://assets/sprites/arms_arctic_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_sweater_idle": {
+  "file": "res://assets/sprites/body_sweater_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_sweater_fire": {
+  "file": "res://assets/sprites/body_sweater_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_sweater_bolt": {
+  "file": "res://assets/sprites/body_sweater_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_sweater_idle": {
+  "file": "res://assets/sprites/arms_sweater_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_sweater_fire": {
+  "file": "res://assets/sprites/arms_sweater_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_sweater_bolt": {
+  "file": "res://assets/sprites/arms_sweater_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_snowsuit_idle": {
+  "file": "res://assets/sprites/body_snowsuit_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_snowsuit_fire": {
+  "file": "res://assets/sprites/body_snowsuit_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_snowsuit_bolt": {
+  "file": "res://assets/sprites/body_snowsuit_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_snowsuit_idle": {
+  "file": "res://assets/sprites/arms_snowsuit_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_snowsuit_fire": {
+  "file": "res://assets/sprites/arms_snowsuit_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_snowsuit_bolt": {
+  "file": "res://assets/sprites/arms_snowsuit_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_soldier_idle": {
+  "file": "res://assets/sprites/body_soldier_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_soldier_fire": {
+  "file": "res://assets/sprites/body_soldier_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_soldier_bolt": {
+  "file": "res://assets/sprites/body_soldier_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_soldier_idle": {
+  "file": "res://assets/sprites/arms_soldier_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_soldier_fire": {
+  "file": "res://assets/sprites/arms_soldier_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_soldier_bolt": {
+  "file": "res://assets/sprites/arms_soldier_bolt.png",
+  "w": 72,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -266,7 +410,7 @@
  "rifle_default_idle": {
   "file": "res://assets/sprites/rifle_default_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -274,7 +418,7 @@
  "rifle_default_fire": {
   "file": "res://assets/sprites/rifle_default_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -282,7 +426,7 @@
  "rifle_default_bolt": {
   "file": "res://assets/sprites/rifle_default_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -290,7 +434,7 @@
  "rifle_walnut_idle": {
   "file": "res://assets/sprites/rifle_walnut_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -298,7 +442,7 @@
  "rifle_walnut_fire": {
   "file": "res://assets/sprites/rifle_walnut_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -306,7 +450,7 @@
  "rifle_walnut_bolt": {
   "file": "res://assets/sprites/rifle_walnut_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -314,7 +458,7 @@
  "rifle_gold_idle": {
   "file": "res://assets/sprites/rifle_gold_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -322,7 +466,7 @@
  "rifle_gold_fire": {
   "file": "res://assets/sprites/rifle_gold_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -330,7 +474,7 @@
  "rifle_gold_bolt": {
   "file": "res://assets/sprites/rifle_gold_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -338,7 +482,7 @@
  "rifle_neon_idle": {
   "file": "res://assets/sprites/rifle_neon_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -346,7 +490,7 @@
  "rifle_neon_fire": {
   "file": "res://assets/sprites/rifle_neon_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -354,7 +498,7 @@
  "rifle_neon_bolt": {
   "file": "res://assets/sprites/rifle_neon_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -362,7 +506,7 @@
  "rifle_camo_idle": {
   "file": "res://assets/sprites/rifle_camo_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -370,7 +514,7 @@
  "rifle_camo_fire": {
   "file": "res://assets/sprites/rifle_camo_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -378,7 +522,79 @@
  "rifle_camo_bolt": {
   "file": "res://assets/sprites/rifle_camo_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_candy_idle": {
+  "file": "res://assets/sprites/rifle_candy_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_candy_fire": {
+  "file": "res://assets/sprites/rifle_candy_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_candy_bolt": {
+  "file": "res://assets/sprites/rifle_candy_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_gingerbread_idle": {
+  "file": "res://assets/sprites/rifle_gingerbread_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_gingerbread_fire": {
+  "file": "res://assets/sprites/rifle_gingerbread_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_gingerbread_bolt": {
+  "file": "res://assets/sprites/rifle_gingerbread_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_frosted_idle": {
+  "file": "res://assets/sprites/rifle_frosted_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_frosted_fire": {
+  "file": "res://assets/sprites/rifle_frosted_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_frosted_bolt": {
+  "file": "res://assets/sprites/rifle_frosted_bolt.png",
+  "w": 72,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -386,7 +602,7 @@
  "acc_sweatband_idle": {
   "file": "res://assets/sprites/acc_sweatband_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -394,7 +610,7 @@
  "acc_sweatband_fire": {
   "file": "res://assets/sprites/acc_sweatband_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -402,7 +618,7 @@
  "acc_sweatband_bolt": {
   "file": "res://assets/sprites/acc_sweatband_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -410,7 +626,7 @@
  "acc_headband_idle": {
   "file": "res://assets/sprites/acc_headband_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -418,7 +634,7 @@
  "acc_headband_fire": {
   "file": "res://assets/sprites/acc_headband_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -426,7 +642,7 @@
  "acc_headband_bolt": {
   "file": "res://assets/sprites/acc_headband_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -434,7 +650,7 @@
  "acc_shades_idle": {
   "file": "res://assets/sprites/acc_shades_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -442,7 +658,7 @@
  "acc_shades_fire": {
   "file": "res://assets/sprites/acc_shades_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -450,7 +666,7 @@
  "acc_shades_bolt": {
   "file": "res://assets/sprites/acc_shades_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -458,7 +674,7 @@
  "acc_earmuffs_idle": {
   "file": "res://assets/sprites/acc_earmuffs_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -466,7 +682,7 @@
  "acc_earmuffs_fire": {
   "file": "res://assets/sprites/acc_earmuffs_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -474,7 +690,7 @@
  "acc_earmuffs_bolt": {
   "file": "res://assets/sprites/acc_earmuffs_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -482,7 +698,7 @@
  "acc_champcap_idle": {
   "file": "res://assets/sprites/acc_champcap_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -490,7 +706,7 @@
  "acc_champcap_fire": {
   "file": "res://assets/sprites/acc_champcap_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -498,7 +714,7 @@
  "acc_champcap_bolt": {
   "file": "res://assets/sprites/acc_champcap_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false
@@ -506,7 +722,7 @@
  "acc_gloves_idle": {
   "file": "res://assets/sprites/acc_gloves_idle.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 2.5,
   "loop": true
@@ -514,7 +730,7 @@
  "acc_gloves_fire": {
   "file": "res://assets/sprites/acc_gloves_fire.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
   "frames": 4,
   "fps": 18,
   "loop": false
@@ -522,7 +738,103 @@
  "acc_gloves_bolt": {
   "file": "res://assets/sprites/acc_gloves_bolt.png",
   "w": 72,
-  "h": 28,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_santa_idle": {
+  "file": "res://assets/sprites/acc_santa_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_santa_fire": {
+  "file": "res://assets/sprites/acc_santa_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_santa_bolt": {
+  "file": "res://assets/sprites/acc_santa_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_antlers_idle": {
+  "file": "res://assets/sprites/acc_antlers_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_antlers_fire": {
+  "file": "res://assets/sprites/acc_antlers_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_antlers_bolt": {
+  "file": "res://assets/sprites/acc_antlers_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_elfhat_idle": {
+  "file": "res://assets/sprites/acc_elfhat_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_elfhat_fire": {
+  "file": "res://assets/sprites/acc_elfhat_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_elfhat_bolt": {
+  "file": "res://assets/sprites/acc_elfhat_bolt.png",
+  "w": 72,
+  "h": 32,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_scarf_idle": {
+  "file": "res://assets/sprites/acc_scarf_idle.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_scarf_fire": {
+  "file": "res://assets/sprites/acc_scarf_fire.png",
+  "w": 72,
+  "h": 32,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_scarf_bolt": {
+  "file": "res://assets/sprites/acc_scarf_bolt.png",
+  "w": 72,
+  "h": 32,
   "frames": 5,
   "fps": 12,
   "loop": false

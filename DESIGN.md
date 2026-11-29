@@ -41,6 +41,9 @@ Each act is a season at a new range with its own art, weather, music and one twi
 
 Wind arrives in Act 2. Players can **travel** back to any unlocked range; progress (act, events, shop) stays with the current act.
 
+### Holiday event (Dec 1 – Jan 6)
+A limited-time **Holiday Village** range opens in Travel from any act: a snowy village at dusk with its own music. Gift-box targets drop **Presents** and ornaments shatter for extra cash. The **Holiday Cup** (three events scaled to your act) pays cash and Presents. The Holiday shop trades Presents for ten festive cosmetics (hats, scarf, sweater, snowsuit, toy-soldier outfit and four rifle skins) that stay in the Locker for good, plus repeatable treats: Hot Cocoa (+50% XP for 10 minutes) and Gift Cards (about 5 minutes of income). There are no holiday achievements.
+
 ### Events and rivals
 - Events send the shooter away for a short while and simulate a match from the hit chance locked in at entry. Rewards are cash and Reputation; first wins pay double rep, repeats pay less and have a cooldown.
 - Every event has a leaderboard. **Rivals**: Dale (Act 1), Rosa (Act 2), Henrik (Act 3), Ingrid (Act 4) and Cal "Clutch" Mercer at every final. Each rival is weaker or stronger in certain conditions (distance, wind, heat, rain, squalls), so choosing when to enter matters.

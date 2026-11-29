@@ -45,6 +45,12 @@ for rid in shooter.RIFLES:
     shooter_set("rifle_" + rid, shooter.rifle_frames(rid))
 for aid in shooter.ACCESSORIES:
     shooter_set("acc_" + aid, shooter.acc_frames(aid))
+for oid in shooter.OUTFITS:
+    save("cos_outfit_" + oid, shooter.cosmetic_icon("outfit", oid), "icons")
+for rid in shooter.RIFLES:
+    save("cos_rifle_" + rid, shooter.cosmetic_icon("rifle", rid), "icons")
+for aid in shooter.ACCESSORIES:
+    save("cos_acc_" + aid, shooter.cosmetic_icon("acc", aid), "icons")
 anim("spotter", S.staff_frames(S.SPOTTER, 7), 1.2)
 anim("coach", S.staff_frames(S.COACH, 6), 0.9)
 anim("muzzle_flash", S.muzzle_flash(), 30, loop=False)
@@ -115,6 +121,24 @@ save("winter/berm", S.snow_bank(300, 9), "bg")
 save("big_snow_pine", S.big_snow_pine())
 save("deck_snow", S.deck_snow())
 anim("grass_winter", [S.snow_strip(0), S.snow_strip(1)], 0.8)
+
+# holiday village (limited-time December range)
+import holiday as HOL
+save("holiday/sky", HOL.dusk_sky(), "bg")
+save("holiday/mountains", HOL.dusk_peaks(), "bg")
+save("holiday/treeline", HOL.village(), "bg")
+save("holiday/ground", S.snowfield(), "bg")
+save("holiday/berm", S.snow_bank(300, 9), "bg")
+save("snowman", HOL.snowman())
+save("deck_lights", HOL.deck_lights())
+for i, r in enumerate(S.TARGET_RADII):
+    for k, (wrap, bow) in enumerate(HOL.GIFT_COLS):
+        save("gift_%d_%d" % (i, k), HOL.gift_target(r, wrap, bow))
+    for k, col in enumerate(HOL.ORNAMENT_COLS):
+        save("bauble_%d_%d" % (i, k), HOL.bauble(i, col))
+    save("garland_%d" % i, HOL.garland_rack(i))
+save("treat_cocoa", HOL.cocoa_icon(), "icons")
+save("treat_giftcard", HOL.giftcard_icon(), "icons")
 
 # UI
 save("panel", S.panel(P["n1"], P["n2"], P["n0"]), "ui")

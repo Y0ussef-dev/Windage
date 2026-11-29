@@ -48,7 +48,7 @@ v.paste(S.windsock()[0], 152, 140)
 # deck + shooter + props
 deck = S.firing_deck(130, 12)
 v.paste(deck, -2, 184)
-v.paste(fr["idle"][0], 8, 184 - shooter.FH + 4)
+v.paste(fr["idle"][0], 8, 184 - shooter.FH + 4 + shooter.HEADROOM)
 v.paste(S.ammo_crate(), 96, 175)
 v.paste(S.spotting_scope(), 112, 175)
 v.paste(S.water_bottle(), 90, 176)

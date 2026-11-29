@@ -50,6 +50,7 @@ var ammo_header: Label
 var ammo_locked_note: Label
 # overlays
 var away_panel: PanelContainer
+var match_view: Control       ## the scope minigame while the player shoots an event
 var away_title: Label
 var away_bar: ProgressBar
 var away_time: Label
@@ -72,6 +73,7 @@ var _locker_btns := {}
 
 var front: CanvasLayer
 var travel_btn: Button
+var gifts_btn: Button
 var _built_venue := ""     ## the range this scene was built for
 var _cli_args := {}
 var _bot_running := false
@@ -87,6 +89,8 @@ func _ready() -> void:
 			if a.begins_with("--act="):
 				Game.act = int(a.split("=")[1])
 				Game.no_save = true  # a preview: never write the fake act into the real save
+			elif a == "--holiday":
+				Game.holiday_forced = true
 			elif a.begins_with("--visit="):
 				Game.visit = int(a.split("=")[1])
 	range_view = RangeView.new()
@@ -117,6 +121,7 @@ func _ready() -> void:
 
 	Game.stat_leveled.connect(_on_stat_leveled)
 	Game.event_finished.connect(_on_event_finished)
+	Game.event_started.connect(_on_event_started)
 	Game.act_changed.connect(func(_a): _update_act_label())
 	Game.ammo_mastered.connect(func(id, l):
 		range_view.float_text("%s mastery %d!" % [Game.ammo_def(id).name, l], Vector2(320, 70), Art.GOLD)
@@ -271,14 +276,16 @@ func _build_hud() -> void:
 
 
 func _update_act_label() -> void:
-	if Game.visiting():
-		act_label.text = "ACT %d  -  VISITING %s" % [Game.act, Game.ACT_TITLES[Game.range_act()]]
+	if Game.at_holiday():
+		act_label.text = "ACT %d  -  HOLIDAY VILLAGE" % Game.act
+	elif Game.visiting():
+		act_label.text = "ACT %d  -  VISITING %s" % [Game.act, Game.range_title()]
 	else:
 		act_label.text = "ACT %d  -  %s" % [Game.act, Game.act_name()]
 	act_panel.reset_size()
 	act_panel.position = Vector2(round(320 - act_panel.get_combined_minimum_size().x / 2.0), 4)
 	if travel_btn:
-		travel_btn.visible = Game.act >= 2
+		travel_btn.visible = Game.act >= 2 or Game.holiday_active()
 
 # ---------------------------------------------------------------- stats panel
 
@@ -470,7 +477,7 @@ func _build_shop(list: VBoxContainer) -> void:
 
 
 func _build_events(list: VBoxContainer) -> void:
-	for ev in Game.EVENTS:
+	for ev in Game.all_events():
 		var box := PanelContainer.new()
 		box.theme_type_variation = "Inset"
 		list.add_child(box)
@@ -495,7 +502,7 @@ func _build_events(list: VBoxContainer) -> void:
 		var pics := []
 		for rid in Game.event_rivals(ev):
 			var pic := TextureRect.new()
-			pic.texture = Art.icon("rival_" + rid)
+			pic.texture = Art.icon(Game.portrait("rival_" + rid))
 			pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 			pic.custom_minimum_size = Vector2(18, 18)
 			pic.tooltip_text = "%s\n%s" % [Game.RIVALS[rid].name, Game.RIVALS[rid].blurb]
@@ -506,8 +513,8 @@ func _build_events(list: VBoxContainer) -> void:
 		rv.add_child(rival_text)
 		var bottom := HBoxContainer.new()
 		col.add_child(bottom)
-		var reward := _label("", "Money")
-		reward.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var reward := _wrap_label("", "Money")
+		reward.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		bottom.add_child(reward)
 		var btn := Button.new()
 		btn.text = "ENTER"
@@ -593,6 +600,18 @@ func _build_away_overlay() -> void:
 	away_panel.visible = false
 
 
+## Events are shot by the player in the scope minigame (the bot still simulates them).
+func _on_event_started(ev: Dictionary) -> void:
+	if _bot_running or _cli_args.has("simulate"):
+		return
+	_close_window()
+	match_view = load("res://scripts/match.gd").new()
+	match_view.setup(ev, Game.away_p, Game.stat("steadiness"))
+	ui.add_child(match_view)
+	Game.match_live = true
+	match_view.finished.connect(func(): match_view = null)
+
+
 func _on_event_finished(res: Dictionary) -> void:
 	_result_queue.append(res)
 	if result_card == null:
@@ -624,7 +643,8 @@ func _show_next_result() -> void:
 	ename.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(ename)
 	v.add_child(_leaderboard(res.get("board", [])))
-	var money := _label("+$%s   +%d rep%s" % [Game.fmt(res.cash), res.rep, "  (first win x2)" if res.first else ""], "Money")
+	var money := _label("+$%s   +%d rep%s%s" % [Game.fmt(res.cash), res.rep, "  (first win x2)" if res.first else "",
+		("   +%d Presents" % res.presents) if res.get("presents", 0) > 0 else ""], "Money")
 	money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(money)
 	var quote := _rival_quote(res)
@@ -682,9 +702,9 @@ func _leaderboard(board: Array) -> VBoxContainer:
 		pic.custom_minimum_size = Vector2(18, 18)
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		if o.id == "you":
-			pic.texture = Art.icon("you")
+			pic.texture = Art.icon(Game.portrait("you"))
 		elif o.get("pic", "") != "":
-			pic.texture = Art.icon(o.pic)
+			pic.texture = Art.icon(Game.portrait(o.pic))
 		row.add_child(pic)
 		var you: bool = o.id == "you"
 		var n := _label(o.name, "Gold" if you else ("" if o.id != "" else "Muted"))
@@ -754,7 +774,7 @@ func _travel_to_range(a: int) -> void:
 	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fade.modulate.a = 0.0
 	front.root.add_child(fade)
-	var l := Art.label(Game.ACT_TITLES[a], Art.GOLD, 22)
+	var l := Art.label(Game.HOLIDAY_TITLE if a == Game.HOLIDAY_VISIT else Game.ACT_TITLES[a], Art.GOLD, 22)
 	l.position = Vector2(round(320 - l.get_minimum_size().x / 2.0), 160)
 	fade.add_child(l)
 	_fade_and_reload(fade)
@@ -778,13 +798,172 @@ func _open_travel() -> void:
 		if a > Game.act:
 			b.text = "ACT %d" % a
 			b.disabled = true
-		elif a == Game.range_act():
+		elif a == Game.range_act() and not Game.at_holiday():
 			b.text = "YOU'RE HERE"
 			b.disabled = true
 		else:
 			b.text = "GO"
 			b.pressed.connect(_travel_to_range.bind(a))
 		row.add_child(b)
+	if Game.holiday_active():
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		v.add_child(row)
+		var name := _label("Holiday  -  Holiday Village", "Gold")
+		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(name)
+		row.add_child(_label("Until Jan 6", "Muted"))
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(70, 15)
+		if Game.at_holiday():
+			b.text = "YOU'RE HERE"
+			b.disabled = true
+		else:
+			b.text = "GO"
+			b.pressed.connect(_travel_to_range.bind(Game.HOLIDAY_VISIT))
+		row.add_child(b)
+
+
+## Holiday shop: festive cosmetics for Presents (event only). Bought items stay in the Locker.
+## Left: the shooter at 2x wearing whatever you hover. Right: the items with their icons.
+func _open_holiday_shop() -> void:
+	var v := _open_window("HOLIDAY SHOP  -  Presents: %d" % Game.presents, "rep")
+	window.position = Vector2(110, 14)  # taller than other windows: room for the whole catalogue
+	window.size = Vector2(420, 300)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(h)
+	var pv := PanelContainer.new()
+	pv.theme_type_variation = "Inset"
+	pv.custom_minimum_size = Vector2(156, 0)
+	h.add_child(pv)
+	var pvv := VBoxContainer.new()
+	pv.add_child(pvv)
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(148, 64)
+	pvv.add_child(holder)
+	_preview = load("res://scripts/shooter_rig.gd").new()
+	_preview.scale = Vector2(2, 2)
+	_preview.position = Vector2(2, 4)
+	holder.add_child(_preview)
+	_preview_note = _wrap_label("", "Muted")
+	pvv.add_child(_preview_note)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 2)
+	h.add_child(col)
+	col.add_child(_wrap_label("Earn Presents from gift boxes at the Holiday Village and the Holiday Cup. Until Jan 6; items are yours to keep.", "Muted"))
+	var list := _scroll_list(col)
+	var slot_names := {"acc": "Accessory", "outfit": "Outfit", "rifle": "Rifle skin"}
+	var first := {}
+	for c in Game.COSMETICS:
+		if not c.has("presents"):
+			continue
+		if first.is_empty():
+			first = c
+		var row := PanelContainer.new()
+		row.theme_type_variation = "Inset"
+		row.mouse_entered.connect(_shop_preview.bind(c))
+		list.add_child(row)
+		var rh := HBoxContainer.new()
+		rh.add_theme_constant_override("separation", 4)
+		row.add_child(rh)
+		var ic := TextureRect.new()
+		ic.texture = Art.icon("cos_" + c.id)
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		ic.custom_minimum_size = Vector2(26, 18)
+		rh.add_child(ic)
+		var info := VBoxContainer.new()
+		info.add_theme_constant_override("separation", 0)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rh.add_child(info)
+		info.add_child(_wrap_label(c.name, ""))
+		info.add_child(_wrap_label(slot_names[c.slot], "Muted"))
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(70, 15)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.mouse_entered.connect(_shop_preview.bind(c))
+		if Game.cosmetic_owned(c):
+			var on: bool = Game.equipped[c.slot] == c.id
+			b.text = "WEARING" if on else "WEAR"
+			b.disabled = on
+			b.pressed.connect(func():
+				Game.equip(c.id)
+				Sfx.play("click", 0.05)
+				_open_holiday_shop())
+		else:
+			b.text = "%d GIFTS" % int(c.presents)
+			b.disabled = Game.presents < int(c.presents)
+			b.pressed.connect(func():
+				if Game.buy_cosmetic(c.id):
+					Sfx.play("levelup", 0.0, -4.0)
+					range_view.float_text("New in Locker: " + c.name, Vector2(320, 70), Art.GOLD)
+					_open_holiday_shop())
+		rh.add_child(b)
+	list.add_child(_label("TREATS  -  buy as often as you like", "Gold"))
+	for t in Game.TREATS:
+		var row := PanelContainer.new()
+		row.theme_type_variation = "Inset"
+		row.mouse_entered.connect(_shop_preview.bind(t))
+		list.add_child(row)
+		var rh := HBoxContainer.new()
+		rh.add_theme_constant_override("separation", 4)
+		row.add_child(rh)
+		var ic := TextureRect.new()
+		ic.texture = Art.icon("treat_" + t.id)
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		ic.custom_minimum_size = Vector2(26, 18)
+		rh.add_child(ic)
+		var info := VBoxContainer.new()
+		info.add_theme_constant_override("separation", 0)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rh.add_child(info)
+		info.add_child(_wrap_label(t.name, ""))
+		info.add_child(_wrap_label(t.desc, "Muted"))
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(70, 15)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.mouse_entered.connect(_shop_preview.bind(t))
+		b.text = "%d GIFTS" % int(t.presents)
+		b.disabled = Game.presents < int(t.presents) or (t.id == "cocoa" and Game.cocoa_left >= Game.COCOA_MAX - 1.0)
+		b.pressed.connect(func():
+			var paid := Game.buy_treat(t.id)
+			if paid < 0.0:
+				return
+			Sfx.play("buy", 0.02)
+			if t.id == "giftcard":
+				Sfx.play("cash", 0.0)
+				range_view.float_text("Gift Card: +$" + Game.fmt(paid), Vector2(320, 70), Art.MONEY)
+			else:
+				range_view.float_text("Hot Cocoa: +50%% XP for %s" % Game.fmt_time(Game.cocoa_left), Vector2(320, 70), Art.GOLD)
+			_open_holiday_shop())
+		rh.add_child(b)
+	_shop_preview(first)
+
+
+## Show the shooter wearing a holiday item (on top of what they have equipped now).
+func _shop_preview(c: Dictionary) -> void:
+	if _preview == null or c.is_empty():
+		return
+	if not c.has("slot"):  # a treat: nothing to wear, just say what it does
+		_preview.apply_cosmetics()
+		var extra := ""
+		if c.id == "cocoa" and Game.cocoa_left > 0.0:
+			extra = "
+Active: %s left" % Game.fmt_time(Game.cocoa_left)
+		elif c.id == "giftcard":
+			extra = "
+Right now: about $%s" % Game.fmt(maxf(25.0, Game.income_per_sec() * 300.0))
+		_preview_note.text = "%s
+%s%s" % [c.name, c.desc, extra]
+		return
+	var e: Dictionary = Game.equipped.duplicate()
+	e[c.slot] = c.id
+	_preview.apply_cosmetics(e.outfit, e.rifle, e.acc)
+	var state := "Owned" if Game.cosmetic_owned(c) else "%d Presents (you have %d)" % [int(c.presents), Game.presents]
+	_preview_note.text = "%s
+%s" % [c.name, state]
 
 
 ## Welcome to the act: banner, new range music, and what's new.
@@ -792,7 +971,7 @@ func _arrive() -> void:
 	Sfx.play_music(Game.venue().music)
 	if Game.arrived_by_visit:  # just a trip: a quiet banner, no "what's new"
 		Game.arrived_by_visit = false
-		range_view.banner(Game.ACT_TITLES[Game.range_act()], Art.GOLD)
+		range_view.banner(Game.range_title(), Art.GOLD)
 		return
 	range_view.banner("ACT %d - %s" % [Game.act, Game.act_name()], Art.GOLD)
 	Sfx.play("levelup")
@@ -848,9 +1027,15 @@ func _build_meta_buttons() -> void:
 	h.add_child(trophy_btn)
 	travel_btn = _small_btn("TRAVEL", func(): _open_travel())
 	travel_btn.custom_minimum_size = Vector2(50, 15)
-	travel_btn.visible = Game.act >= 2  # nowhere to go until a second range opens
+	travel_btn.visible = Game.act >= 2 or Game.holiday_active()  # needs somewhere to go
 	h.add_child(travel_btn)
 	h.move_child(travel_btn, 0)
+	# holiday shop button sits under the cash panel, clear of the act header
+	gifts_btn = _small_btn("GIFTS", func(): _open_holiday_shop())
+	gifts_btn.custom_minimum_size = Vector2(60, 15)
+	gifts_btn.visible = Game.holiday_active()
+	gifts_btn.position = Vector2(4, 26)
+	ui.add_child(gifts_btn)
 	h.reset_size()
 	h.position = Vector2(636 - h.get_combined_minimum_size().x, 4)
 
@@ -1013,8 +1198,11 @@ func _locker_hover(c: Dictionary) -> void:
 		e[c.slot] = c.id
 		_preview_note.text = c.name
 	else:
-		var a := Game.ach_def(c.ach)
-		_preview_note.text = "Locked: earn \"%s\"\n%s" % [a.name, a.desc]
+		if c.has("presents"):
+			_preview_note.text = "Holiday shop: %d Presents\n(December event)" % int(c.presents)
+		else:
+			var a := Game.ach_def(c.ach)
+			_preview_note.text = "Locked: earn \"%s\"\n%s" % [a.name, a.desc]
 	_preview.apply_cosmetics(e.outfit, e.rifle, e.acc)
 
 
@@ -1103,6 +1291,10 @@ func _refresh_hud(delta: float) -> void:
 		ammo_panel.reset_size()
 		ammo_panel.position = Vector2(636 - ammo_panel.size.x, 24)
 	trophy_btn.text = "TROPHIES %d/%d" % [Game.achieved.size(), Game.ACHIEVEMENTS.size()]
+	if gifts_btn.visible:
+		gifts_btn.text = "GIFTS %d" % Game.presents
+		if Game.cocoa_left > 0.0:
+			gifts_btn.text += "  COCOA %dm" % int(ceil(Game.cocoa_left / 60.0))
 	meta_box.reset_size()
 	meta_box.position = Vector2(636 - meta_box.size.x, 4)
 	locker_btn.text = "LOCKER!" if _new_cosmetic else "LOCKER"
@@ -1249,6 +1441,8 @@ func _refresh_events() -> void:
 			row.reward.text = "$%s  +1 rep  (repeat)" % Game.fmt(ev.cash * Game.REPEAT_CASH)
 		else:
 			row.reward.text = "$%s  +%d rep" % [Game.fmt(ev.cash), ev.rep * 2]
+		if ev.get("holiday", false):
+			row.reward.text += "  +%d Presents" % int(ev.presents)
 		if not miss.is_empty():
 			row.info.text = "Needs " + ", ".join(miss)
 			row.info.theme_type_variation = "Red"
@@ -1324,7 +1518,7 @@ func _refresh_ammo() -> void:
 ## A "!" on a tab when there's something new to do there.
 func _refresh_tab_hints() -> void:
 	var ev_ready := false
-	for ev in Game.EVENTS:
+	for ev in Game.all_events():
 		if Game.can_enter(ev) and not Game.event_wins.has(ev.id):
 			ev_ready = true
 	var ammo_ready := false
@@ -1337,7 +1531,7 @@ func _refresh_tab_hints() -> void:
 
 func _refresh_away() -> void:
 	var away := not Game.away.is_empty()
-	away_panel.visible = away
+	away_panel.visible = away and match_view == null
 	if away:
 		away_title.text = "At the %s" % Game.away.name
 		away_bar.value = 1.0 - Game.away_left / float(Game.away.dur)
@@ -1589,6 +1783,8 @@ func _handle_cli() -> void:
 			_open_locker()
 		elif args.open == "travel":
 			_open_travel()
+		elif args.open == "gifts":
+			_open_holiday_shop()
 	if args.has("toast"):
 		_on_achievement(args.toast)
 	if args.has("type"):
@@ -1641,6 +1837,11 @@ func _handle_cli() -> void:
 				front._show_tip(t)
 	if args.has("tab"):
 		_select_tab(args.tab)
+		if args.has("scroll"):  # dev: scroll the tab's list, e.g. --scroll=300
+			await get_tree().process_frame
+			var sc: ScrollContainer = tab_pages[args.tab].get_child(0) as ScrollContainer
+			if sc:
+				sc.scroll_vertical = int(args.scroll)
 	if args.has("event"):
 		Game.enter_event(args.event)
 	if args.has("target"):

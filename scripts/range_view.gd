@@ -45,6 +45,8 @@ var mirage_mat: ShaderMaterial
 var tint: CanvasModulate
 var _tumble_cd := 6.0
 var clays: Array = []
+var festive := false        ## the Holiday Village
+var gift_col := 0           ## wrapping paper of the current gift box
 var rail: Sprite2D
 var mover_base := Vector2.ZERO
 var _mover_t := 0.0
@@ -118,6 +120,7 @@ func _build() -> void:
 	desert = Game.is_twist("mirage")
 	alpine = Game.is_twist("slope")
 	winter = Game.venue_id() == "winter"
+	festive = Game.venue_id() == "holiday"
 	weather_kind = Game.venue().weather
 	mirage_mat = ShaderMaterial.new()
 	mirage_mat.shader = load("res://assets/shaders/mirage.gdshader")
@@ -158,8 +161,10 @@ func _build() -> void:
 	fg = Node2D.new()
 	add_child(fg)
 	_add_sprite(Art.sprite("deck"), Vector2(-2, 184), fg)
-	if winter:
+	if winter or festive:
 		_add_sprite(Art.sprite("deck_snow"), Vector2(-2, 183), fg)
+	if festive:
+		_add_sprite(Art.sprite("deck_lights"), Vector2(-2, 177), fg)
 	_add_sprite(Art.sprite("water_bottle"), Vector2(84, 175), fg)
 	_add_sprite(Art.sprite("ammo_crate"), Vector2(90, 174), fg)
 	spotter = _add_anim("spotter", Vector2(103, 168), fg)
@@ -180,9 +185,11 @@ func _build() -> void:
 		_add_sprite(Art.sprite("big_maple"), Vector2(598, 142), fg)
 	if winter:
 		_add_sprite(Art.sprite("big_snow_pine"), Vector2(602, 142), fg)
+	if festive:
+		_add_sprite(Art.sprite("snowman"), Vector2(604, 156), fg)
 	fx_layer = Node2D.new()
 	fg.add_child(fx_layer)
-	var strip := "grass_desert" if desert else ("grass_alpine" if alpine else ("grass_winter" if winter else "grass"))
+	var strip := "grass_desert" if desert else ("grass_alpine" if alpine else ("grass_winter" if winter or festive else "grass"))
 	for x in range(0, W, 64):
 		var g := _add_anim(strip, Vector2(x, 190))
 		g.frame = (x / 64) % 2
@@ -295,6 +302,8 @@ func _update_weather(delta: float) -> void:
 		"snow":
 			weather.snow = 0.25 + 0.75 * Game.squall()
 			fog.color.a = Game.squall() * 0.45
+		"flurries":
+			weather.snow = 0.3
 	weather.rain = move_toward(weather.rain, target_rain, delta / 5.0)
 	Sfx.set_rain(weather.rain)
 	if tint and not desert:
@@ -303,6 +312,8 @@ func _update_weather(delta: float) -> void:
 			grey = Color(0.9, 0.92, 1.0)
 		var k: float = weather.rain if not winter else Game.squall() * 0.6
 		tint.color = Color.WHITE.lerp(grey, k)
+		if festive:
+			tint.color = Color(0.86, 0.85, 1.0)  # village dusk
 
 
 func _roll_tumbleweed() -> void:
@@ -429,7 +440,7 @@ func _face_center_local() -> Vector2:
 			return Vector2((2 * r + 8) / 2.0, 5 + r)
 		"mover":
 			return Vector2((2 * r + 4) / 2.0, 1.5 + r)
-		"clay":
+		"clay", "ornament":
 			if not clays.is_empty():
 				var c: Sprite2D = clays[-1]
 				return c.position - target.offset + c.texture.get_size() / 2.0
@@ -453,6 +464,10 @@ func _target_tex(tier: int) -> Texture2D:
 			return Art.sprite("steel_%d" % tier)
 		"clay":
 			return Art.sprite("rack_%d" % tier)
+		"ornament":
+			return Art.sprite("garland_%d" % tier)
+		"gift":
+			return Art.sprite("gift_%d_%d" % [tier, gift_col])
 		"mover":
 			return Art.sprite("mover_%d" % tier)
 	return Art.sprite("paper_%d" % tier)
@@ -468,6 +483,7 @@ func _spawn_target(animate := true) -> void:
 		rail.queue_free()
 		rail = null
 	view_type = Game.current_type
+	gift_col = randi() % 3
 	if view_type == "mover":
 		rail = Sprite2D.new()
 		rail.centered = false
@@ -506,11 +522,11 @@ func _place_target(_moving: bool) -> void:
 		clays.clear()
 		var sz := target.texture.get_size()
 		target.offset = Vector2(-floor(sz.x / 2.0), -sz.y)
-		if view_type == "clay":
-			# one clay per remaining hit, sitting on the plank
+		if view_type == "clay" or view_type == "ornament":
+			# one clay (or bauble) per remaining hit, sitting on the plank
 			var slot: int = CLAY_W[tier] + 1
-			var ct := Art.sprite("clay_%d" % tier)
 			for k in maxi(0, Game.target_hp):
+				var ct := Art.sprite("clay_%d" % tier) if view_type == "clay" else Art.sprite("bauble_%d_%d" % [tier, k % 3])
 				var c := _add_sprite(ct, target.offset + Vector2(1 + k * slot, -ct.get_height() + 2), target)
 				clays.append(c)
 		if view_type == "mover":
@@ -691,11 +707,11 @@ func _on_shot(r: Dictionary) -> void:
 	var local := Vector2.ZERO  # hit point relative to the target (it may be moving)
 	if r.hit:
 		var spread := r_px * (0.25 if r.bullseye else 0.85)
-		if view_type == "clay":
+		if view_type == "clay" or view_type == "ornament":
 			spread = 1.0
 		var ang := randf() * TAU
 		var rad := sqrt(randf()) * spread
-		if not r.bullseye and view_type != "clay":
+		if not r.bullseye and view_type != "clay" and view_type != "ornament":
 			rad = maxf(rad, r_px * 0.3)
 		local = (_aim_local() + Vector2(cos(ang), sin(ang)) * rad).round()
 		impact = target.position + local
@@ -735,13 +751,18 @@ func _impact(r: Dictionary, p: Vector2, local: Vector2) -> void:
 				_add_sprite(Art.sprite("splash"), local - Vector2(1, 1), target)
 				_rock(target)
 				_flash(target)
-			"clay":
+			"clay", "ornament":
 				Sfx.play("shatter", 0.08)
+				if view_type == "ornament":
+					Sfx.pitch_last(1.35)  # thin glass rather than clay
 				if not clays.is_empty():
 					var c: Sprite2D = clays.pop_back()
 					var at := target.position + c.position + c.texture.get_size() / 2.0
 					c.queue_free()
-					_paper_burst(at, 8, [Color("#ffa458"), Color("#e8703a"), Color("#a8402a")])
+					if view_type == "ornament":
+						_paper_burst(at, 10, [Color("#ffe27a"), Color("#ffffff"), Color("#f0604a"), Color("#8cc2f2")])
+					else:
+						_paper_burst(at, 8, [Color("#ffa458"), Color("#e8703a"), Color("#a8402a")])
 			_:
 				Sfx.play("hit_paper")
 				# children ignore Sprite2D.offset, so this is relative to the target's ground point
@@ -754,6 +775,11 @@ func _impact(r: Dictionary, p: Vector2, local: Vector2) -> void:
 			float_text("BULLSEYE!", p + Vector2(0, -22), Art.GOLD)
 		Sfx.play("cash", 0.04, -4.0)
 		float_text("+$" + Game.fmt(r.cash), p + Vector2(0, -12), Art.MONEY)
+		if r.get("present", false):
+			float_text("+1 PRESENT", p + Vector2(0, -30), Art.GOLD)
+			_spawn_fx("sparkle", p - Vector2(3, 10))
+			Sfx.play("bullseye", 0.0, -6.0)
+			Sfx.pitch_last(1.5)
 		var s: int = r.get("streak", 0)
 		if s >= 5 and s % 5 == 0:
 			float_text("STREAK %d  x%.1f" % [s, r.mult], Vector2(70, 140), Art.GOLD)

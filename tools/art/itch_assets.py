@@ -52,7 +52,7 @@ def cover():
     deck_y = 146
     c.paste(S.firing_deck(130, 12), -30, deck_y)
     sh = shooter.compose(recoil=2)
-    c.paste(sh, 4, deck_y - 24)
+    c.paste(sh, 4, deck_y - 24 - shooter.HEADROOM)
     # muzzle flash, smoke and the tracer heading for the paper target's bullseye
     # barrel tip at recoil 2: rifle x = 27-2, last barrel column 37, barrel row 6 (+6 base)
     mx, my = 4 + 25 + 38, deck_y - 24 + 12

@@ -15,6 +15,7 @@ const TIPS := [
 	{"id": "slope", "text": "Alpine Ridge: every lane has a slope. Steep lanes are harder to hit, but the thin air pays extra. Check the Slope readout, and the Angle Indicator in the shop.", "pos": Vector2(206, 54)},
 	{"id": "squall", "text": "Winter at Frostline: snow squalls roll in and hide the far targets. Watch the Snow and Visibility readouts, and push long shots between squalls.", "pos": Vector2(206, 54)},
 	{"id": "trophies", "text": "Achievements unlock cosmetics. Check TROPHIES and the LOCKER (top right).", "pos": Vector2(424, 26)},
+	{"id": "holiday", "text": "Happy holidays! The Holiday Village is open until Jan 6. TRAVEL there to shoot gift boxes for Presents, enter the Holiday Cup, and spend Presents on festive gear (GIFTS).", "pos": Vector2(424, 26)},
 ]
 
 var main: Node
@@ -292,6 +293,8 @@ func _tip_due(id: String) -> bool:
 			return Game.is_twist("slope") and Game.frontier >= 2
 		"squall":
 			return Game.is_twist("squall") and Game.squall() > 0.3
+		"holiday":
+			return Game.holiday_active() and Game.shots > 0
 	return false
 
 

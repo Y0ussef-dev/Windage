@@ -96,7 +96,24 @@ const COSMETICS := [
 	{"id": "acc_shades", "slot": "acc", "name": "Cool Shades", "ach": "ten_in_row"},
 	{"id": "acc_headband", "slot": "acc", "name": "Racing Headband", "ach": "quick_draw"},
 	{"id": "acc_gloves", "slot": "acc", "name": "Work Gloves", "ach": "diy"},
+	{"id": "acc_santa", "slot": "acc", "name": "Santa Hat", "ach": "", "presents": 15},
+	{"id": "acc_antlers", "slot": "acc", "name": "Reindeer Antlers", "ach": "", "presents": 15},
+	{"id": "outfit_sweater", "slot": "outfit", "name": "Ugly Sweater", "ach": "", "presents": 30},
+	{"id": "rifle_candy", "slot": "rifle", "name": "Candy Cane", "ach": "", "presents": 40},
+	{"id": "acc_elfhat", "slot": "acc", "name": "Elf Hat", "ach": "", "presents": 20},
+	{"id": "acc_scarf", "slot": "acc", "name": "Knit Scarf", "ach": "", "presents": 20},
+	{"id": "outfit_snowsuit", "slot": "outfit", "name": "Snowsuit", "ach": "", "presents": 45},
+	{"id": "outfit_soldier", "slot": "outfit", "name": "Toy Soldier", "ach": "", "presents": 60},
+	{"id": "rifle_gingerbread", "slot": "rifle", "name": "Gingerbread", "ach": "", "presents": 50},
+	{"id": "rifle_frosted", "slot": "rifle", "name": "Frosted", "ach": "", "presents": 75},
 ]
+## Holiday treats: spend Presents on a boost (buyable again and again during the event).
+const TREATS := [
+	{"id": "cocoa", "name": "Hot Cocoa", "desc": "+50% stat XP for 10 minutes (stacks up to 1 hour)", "presents": 5},
+	{"id": "giftcard", "name": "Gift Card", "desc": "Cash worth about 5 minutes of your current income", "presents": 8},
+]
+const COCOA_TIME := 600.0
+const COCOA_MAX := 3600.0
 const SLOTS := ["rifle", "outfit", "acc"]
 ## Fixed shooting lanes. Farther lanes are unlocked by clearing targets at your record lane.
 const LANES := [25, 50, 75, 100, 150, 200, 275, 350, 500, 600, 800, 1000, 1250, 1500, 1750, 2000]
@@ -115,6 +132,8 @@ const TARGETS := [
 	{"id": "steel", "name": "Steel", "act": 2, "desc": "Lasts 3x longer, rings!", "value": 1.25, "hit": 0.0, "bull": 1.0, "xp": 1.0},
 	{"id": "clay", "name": "Clays", "act": 3, "desc": "5 per rack, x2.5 cash, +50% XP", "value": 2.5, "hit": -0.08, "bull": 1.0, "xp": 1.5},
 	{"id": "mover", "name": "Mover", "act": 4, "desc": "Moving plate: x3.5 cash, 2x bullseyes", "value": 3.5, "hit": -0.15, "bull": 2.0, "xp": 1.2},
+	{"id": "gift", "name": "Gifts", "act": 1, "holiday": true, "desc": "Hits can drop Presents", "value": 1.0, "hit": 0.0, "bull": 1.0, "xp": 1.0},
+	{"id": "ornament", "name": "Ornaments", "act": 1, "holiday": true, "desc": "5 per bough, x2 cash", "value": 2.0, "hit": -0.05, "bull": 1.0, "xp": 1.3},
 ]
 
 # ---------------------------------------------------------------- acts & events
@@ -128,10 +147,16 @@ const VENUES := {
 	"desert": {"name": "Red Mesa", "season": "Summer", "music": "desert", "twist": "mirage", "weather": ""},
 	"mountain": {"name": "Alpine Ridge", "season": "Autumn", "music": "alpine", "twist": "slope", "weather": "autumn"},
 	"winter": {"name": "Frostline", "season": "Winter", "music": "winter", "twist": "squall", "weather": "snow"},
+	"holiday": {"name": "Holiday Village", "season": "Holiday", "music": "holiday", "twist": "", "weather": "flurries"},
 }
 ## Each act is a season at its own range: spring -> summer -> autumn -> winter.
 const ACT_VENUE := ["", "home", "desert", "mountain", "winter"]
 const ACT_TITLES := ["", "SPRING  -  THE BACKYARD", "SUMMER  -  RED MESA", "AUTUMN  -  ALPINE RIDGE", "WINTER  -  FROSTLINE"]
+## Holiday event: a limited-time range open Dec 1 - Jan 6 (player's clock), reached via Travel.
+const HOLIDAY_VISIT := 9
+const HOLIDAY_TITLE := "HOLIDAY  -  THE VILLAGE"
+## Chance that a hit on a gift box drops a Present.
+const PRESENT_CHANCE := 0.25
 ## Alpine Ridge: angle of each lane in degrees (+ uphill, - downhill). Gentle up close, steep far out.
 const LANE_ANGLES := [0, 4, -3, 8, -6, 12, 6, -10, 16, 10, -14, 20, 14, -18, 24, 22]
 ## Desert day: one full dawn -> noon -> dusk cycle every DAY_LEN seconds.
@@ -154,6 +179,22 @@ const EVENTS := [
 	{"id": "movers", "act": 4, "name": "Moving Target Open", "dist": 1000, "shots": 20, "dur": 80.0, "cash": 1500000.0, "rep": 40, "need": {"record": 1250}, "podium": [11, 9, 7], "wind": 8.0, "target": "mover"},
 	{"id": "protour", "act": 4, "name": "Pro Tour Finals", "dist": 1750, "shots": 20, "dur": 100.0, "cash": 3000000.0, "rep": 60, "need": {"record": 1750, "aim": 32}, "podium": [11, 9, 7], "wind": 9.0},
 	{"id": "world", "act": 4, "name": "World Championship", "dist": 2000, "shots": 20, "dur": 120.0, "cash": 5000000.0, "rep": 100, "need": {"record": 2000, "aim": 36, "steadiness": 26}, "podium": [14, 11, 9], "wind": 10.0, "final": true},
+]
+## Holiday Cup: three events per act (only that act's set is shown). Pays cash and Presents,
+## never moves you to a new act, and stays open after you've won the game.
+const HOLIDAY_EVENTS := [
+	{"id": "hol1a", "act": 1, "holiday": true, "name": "Snowman Shootout", "dist": 50, "shots": 10, "dur": 20.0, "cash": 30.0, "rep": 1, "presents": 3, "need": {"record": 50}, "podium": [7, 5, 3], "wind": 0.0, "target": "gift"},
+	{"id": "hol1b", "act": 1, "holiday": true, "name": "Ornament Open", "dist": 75, "shots": 10, "dur": 25.0, "cash": 60.0, "rep": 1, "presents": 5, "need": {"record": 75}, "podium": [7, 5, 4], "wind": 0.0, "target": "ornament"},
+	{"id": "hol1c", "act": 1, "holiday": true, "cup": true, "name": "Holiday Cup", "dist": 100, "shots": 12, "dur": 30.0, "cash": 150.0, "rep": 2, "presents": 10, "need": {"record": 100}, "podium": [10, 8, 6], "wind": 0.0, "target": "gift"},
+	{"id": "hol2a", "act": 2, "holiday": true, "name": "Snowman Shootout", "dist": 200, "shots": 12, "dur": 35.0, "cash": 400.0, "rep": 2, "presents": 3, "need": {"record": 200}, "podium": [8, 6, 4], "wind": 5.0, "target": "gift"},
+	{"id": "hol2b", "act": 2, "holiday": true, "name": "Ornament Open", "dist": 275, "shots": 12, "dur": 40.0, "cash": 900.0, "rep": 3, "presents": 5, "need": {"record": 275}, "podium": [8, 6, 5], "wind": 6.0, "target": "ornament"},
+	{"id": "hol2c", "act": 2, "holiday": true, "cup": true, "name": "Holiday Cup", "dist": 350, "shots": 15, "dur": 50.0, "cash": 2000.0, "rep": 4, "presents": 10, "need": {"record": 350}, "podium": [11, 9, 7], "wind": 6.0, "target": "gift"},
+	{"id": "hol3a", "act": 3, "holiday": true, "name": "Snowman Shootout", "dist": 600, "shots": 15, "dur": 60.0, "cash": 15000.0, "rep": 4, "presents": 3, "need": {"record": 600}, "podium": [10, 8, 6], "wind": 8.0, "target": "gift"},
+	{"id": "hol3b", "act": 3, "holiday": true, "name": "Ornament Open", "dist": 800, "shots": 15, "dur": 70.0, "cash": 35000.0, "rep": 5, "presents": 5, "need": {"record": 800}, "podium": [10, 8, 6], "wind": 9.0, "target": "ornament"},
+	{"id": "hol3c", "act": 3, "holiday": true, "cup": true, "name": "Holiday Cup", "dist": 1000, "shots": 20, "dur": 90.0, "cash": 90000.0, "rep": 8, "presents": 10, "need": {"record": 1000}, "podium": [14, 11, 9], "wind": 9.0, "target": "gift"},
+	{"id": "hol4a", "act": 4, "holiday": true, "name": "Snowman Shootout", "dist": 1250, "shots": 20, "dur": 80.0, "cash": 450000.0, "rep": 8, "presents": 3, "need": {"record": 1250}, "podium": [12, 10, 8], "wind": 9.0, "target": "gift"},
+	{"id": "hol4b", "act": 4, "holiday": true, "name": "Ornament Open", "dist": 1500, "shots": 20, "dur": 90.0, "cash": 700000.0, "rep": 10, "presents": 5, "need": {"record": 1500}, "podium": [12, 10, 8], "wind": 9.0, "target": "ornament"},
+	{"id": "hol4c", "act": 4, "holiday": true, "cup": true, "name": "Holiday Cup", "dist": 1750, "shots": 20, "dur": 100.0, "cash": 1500000.0, "rep": 12, "presents": 10, "need": {"record": 1750}, "podium": [14, 11, 9], "wind": 9.0, "target": "gift"},
 ]
 const PLACE_SHARE := [0.1, 1.0, 0.5, 0.25]  ## reward share for [no podium, 1st, 2nd, 3rd]
 
@@ -260,7 +301,8 @@ var away := {}             ## event the shooter is currently at (empty = on the 
 var away_left := 0.0
 var away_odds := 1.0       ## win chance when the event was entered
 var away_p := 0.5          ## hit chance locked in at entry (used to simulate the event)
-var away_field: Array = []  ## rival field locked in at entry
+var away_field: Array = []
+var match_live := false    ## the player is shooting the event in the scope minigame  ## rival field locked in at entry
 var event_wins := {}       ## id -> number of 1st places
 var rival_beats := {}      ## rival id -> times you finished above them
 var raining := false       ## set by the range view (spring/autumn showers)
@@ -278,6 +320,10 @@ var no_save := false
 ## True on the title screen: the simulation waits.
 var paused := false
 ## Set before reloading the scene for a new act's range, so it doesn't show the title screen.
+var cocoa_left := 0.0      ## seconds of Hot Cocoa XP boost remaining
+var presents := 0          ## holiday currency, from gift boxes and the Holiday Cup
+var holiday_owned := {}    ## cosmetic id -> true, bought with Presents
+var holiday_forced := false  ## dev: --holiday opens the event outside December
 var visit := 0             ## act index of the range you travelled back to (0 = your current act's)
 var arrived_by_visit := false  ## the next scene arrival is a trip, not an act-up
 var skip_title := false
@@ -363,11 +409,34 @@ func range_act() -> int:
 
 
 func visiting() -> bool:
-	return range_act() != act
+	return range_act() != act or at_holiday()
+
+
+func holiday_active() -> bool:
+	if holiday_forced:
+		return true
+	var d := Time.get_date_dict_from_system()
+	return d.month == 12 or (d.month == 1 and d.day <= 6)
+
+
+func at_holiday() -> bool:
+	return visit == HOLIDAY_VISIT and holiday_active()
+
+
+## Header title for the range you're standing at.
+func range_title() -> String:
+	return HOLIDAY_TITLE if at_holiday() else ACT_TITLES[range_act()]
 
 
 func venue_id(a: int = -1) -> String:
+	if a < 0 and at_holiday():
+		return "holiday"
 	return ACT_VENUE[range_act() if a < 0 else a]
+
+
+## Portrait icon name, festive while the holiday event is on.
+func portrait(name: String) -> String:
+	return name + ("_xmas" if holiday_active() else "")
 
 
 func venue() -> Dictionary:
@@ -484,7 +553,7 @@ func durability(type: String = "") -> int:
 	match type:
 		"steel":
 			return 3 * (10 + 5 * lvl("paper"))
-		"clay":
+		"clay", "ornament":
 			return 5
 		"mover":
 			return 15 + 5 * lvl("paper")
@@ -499,6 +568,8 @@ func target_def(id: String) -> Dictionary:
 
 
 func target_available(t: Dictionary) -> bool:
+	if t.get("holiday", false):
+		return at_holiday()
 	return act >= t.act
 
 
@@ -560,7 +631,7 @@ func cash_per_hit(d: float = -1.0, type: String = "") -> float:
 
 
 func xp_mult() -> float:
-	var m := 1.0
+	var m := 1.5 if cocoa_left > 0.0 else 1.0
 	return m * (1.0 + 0.6 * ammo_power("tracer")) if ammo_on("tracer") else m
 
 
@@ -671,14 +742,21 @@ func buy(id: String) -> bool:
 
 # ---------------------------------------------------------------- events
 
+## Every event, holiday and regular (holiday ones are hidden outside the event).
+func all_events() -> Array:
+	return HOLIDAY_EVENTS + EVENTS  # holiday first, so the event is easy to find
+
+
 func event_def(id: String) -> Dictionary:
-	for e in EVENTS:
+	for e in all_events():
 		if e.id == id:
 			return e
 	return {}
 
 
 func event_visible(ev: Dictionary) -> bool:
+	if ev.get("holiday", false):
+		return holiday_active() and ev.act == act
 	return ev.act <= act
 
 
@@ -696,8 +774,8 @@ func event_missing(ev: Dictionary) -> Array:
 
 
 func can_enter(ev: Dictionary) -> bool:
-	return away.is_empty() and event_visible(ev) and event_missing(ev).is_empty() and not won \
-		and cooldown_left(ev) <= 0.0
+	return away.is_empty() and event_visible(ev) and event_missing(ev).is_empty() \
+		and (not won or ev.get("holiday", false)) and cooldown_left(ev) <= 0.0
 
 
 func cooldown_left(ev: Dictionary) -> float:
@@ -736,7 +814,7 @@ func rival_settled(id: String) -> bool:
 ## The named rivals in an event: Cal at every final, plus the act's own rival everywhere.
 func event_rivals(ev: Dictionary) -> Array:
 	var out := []
-	if ev.get("final", false):
+	if ev.get("final", false) or ev.get("cup", false):
 		out.append("cal")
 	for k in RIVALS:
 		if RIVALS[k].act == ev.act:
@@ -816,15 +894,26 @@ static func _board_order(a: Dictionary, b: Dictionary) -> bool:
 	return b.id == "you" and a.id != "you"
 
 
-func _finish_event() -> void:
+## End the match the player shot in the minigame (hits = their score).
+func finish_match(hits: int) -> void:
+	if away.is_empty():
+		return
+	match_live = false
+	_finish_event(hits)
+
+
+## Score the event. hits < 0 simulates every shot from the hit chance locked in at entry.
+func _finish_event(hits: int = -1) -> void:
 	var ev := away
 	var p := away_p
 	var n: int = ev.shots
 	var h := 0
 	for i in n:
-		if randf() < p:
+		if hits < 0 and randf() < p:
 			h += 1
 		_use_round()
+	if hits >= 0:
+		h = clampi(hits, 0, n)
 	# rivals shoot too: each wobbles -1..+1 around their form on the day
 	var board := []
 	for o in away_field:
@@ -868,7 +957,12 @@ func _finish_event() -> void:
 				flags["quick_draw"] = true
 			if not flags.get("hired_hand", false) and lvl("hand") == 0:
 				flags["diy"] = true
+	var gifts := 0
+	if ev.get("holiday", false) and place > 0:
+		gifts = maxi(1, int(round(int(ev.presents) * PLACE_SHARE[place])))
+		presents += gifts
 	var res := {"event": ev, "hits": h, "shots": n, "place": place, "cash": c, "rep": r, "first": first_win, "act_up": false, "won_game": false,
+		"presents": gifts,
 		"board": board, "beaten": beaten, "settled": settled}
 	away = {}
 	away_left = 0.0
@@ -999,12 +1093,14 @@ func _process(delta: float) -> void:
 	if is_twist("mirage"):
 		day_t = fmod(day_t + delta / DAY_LEN, 1.0)  # dusk rolls straight into the next dawn
 	_update_squall(delta)
+	cocoa_left = maxf(0.0, cocoa_left - delta)
 	for k in event_cooldown.keys():
 		event_cooldown[k] = maxf(0.0, event_cooldown[k] - delta)
 	if not away.is_empty():
-		away_left -= delta
-		if away_left <= 0.0:
-			_finish_event()
+		if not match_live:  # while the player shoots the match themselves, the clock waits
+			away_left -= delta
+			if away_left <= 0.0:
+				_finish_event()
 	elif target_hp <= 0:
 		if busy <= 0 and (setting_up or lvl("hand") > 0):
 			setup_progress += delta / setup_time()
@@ -1068,6 +1164,9 @@ func _fire() -> void:
 			bull_streak = 0
 		if current_type == "mover" and d >= 1000.0:
 			flags["lead_target"] = true
+		if current_type == "gift" and randf() < PRESENT_CHANCE:
+			presents += 1
+			r.present = true
 		cash += r.cash
 		total_earned += r.cash
 		add_xp("aim", (1.0 + d / 100.0) * xm)
@@ -1173,7 +1272,55 @@ func cosmetic_def(id: String) -> Dictionary:
 
 
 func cosmetic_owned(c: Dictionary) -> bool:
+	if c.has("presents"):
+		return holiday_owned.has(c.id)
 	return c.ach == "" or achieved.has(c.ach)
+
+
+## Rough cash per second at the current lane (shot rate x hit chance x pay, with a typical streak).
+func income_per_sec() -> float:
+	return cash_per_hit(distance) * hit_chance(distance) / shot_interval() * 1.3
+
+
+func treat_def(id: String) -> Dictionary:
+	for t in TREATS:
+		if t.id == id:
+			return t
+	return {}
+
+
+## Buy a holiday treat. Returns the cash a Gift Card paid out (0 for cocoa), or -1 if it failed.
+func buy_treat(id: String) -> float:
+	var t := treat_def(id)
+	if t.is_empty() or not holiday_active() or presents < int(t.presents):
+		return -1.0
+	if id == "cocoa" and cocoa_left >= COCOA_MAX - 1.0:
+		return -1.0
+	presents -= int(t.presents)
+	var paid := 0.0
+	match id:
+		"cocoa":
+			cocoa_left = minf(cocoa_left + COCOA_TIME, COCOA_MAX)
+		"giftcard":
+			paid = maxf(25.0, income_per_sec() * 300.0)
+			cash += paid
+			total_earned += paid
+	save_game()
+	return paid
+
+
+## Holiday shop: trade Presents for a festive cosmetic (only while the event is on).
+func buy_cosmetic(id: String) -> bool:
+	var c := cosmetic_def(id)
+	if c.is_empty() or not c.has("presents") or cosmetic_owned(c) or not holiday_active() \
+			or presents < int(c.presents):
+		return false
+	presents -= int(c.presents)
+	holiday_owned[id] = true
+	equipped[c.slot] = id
+	cosmetics_changed.emit()
+	save_game()
+	return true
 
 
 func equip(id: String) -> bool:
@@ -1213,7 +1360,7 @@ func save_game() -> void:
 	if no_save:
 		return
 	var data := {
-		"cash": cash, "total_earned": total_earned, "rep": rep, "act": act, "visit": visit, "won": won, "play_time": play_time,
+		"cash": cash, "total_earned": total_earned, "rep": rep, "act": act, "visit": visit, "won": won, "presents": presents, "holiday_owned": holiday_owned, "cocoa_left": cocoa_left, "play_time": play_time,
 		"shots": shots, "hits": hits, "bullseyes": bullseyes, "best_hit": best_hit, "stats": stats, "levels": levels,
 		"lane": lane, "frontier": frontier, "frontier_clears": frontier_clears, "best_streak": best_streak,
 		"target_type": target_type, "achieved": achieved, "flags": flags, "best_bull_streak": best_bull_streak,
@@ -1258,7 +1405,12 @@ func load_game() -> void:
 	frontier_clears = int(data.get("frontier_clears", 0))
 	if data.has("act"):
 		act = clampi(int(data.act), 1, 4)
-		visit = clampi(int(data.get("visit", 0)), 0, act)
+		visit = int(data.get("visit", 0))
+		if visit == HOLIDAY_VISIT:
+			if not holiday_active():
+				visit = 0  # the holiday is over: wake up back at your own range
+		else:
+			visit = clampi(visit, 0, act)
 	else:
 		# older saves had no acts: put the player in the act that fits their record
 		act = 1
@@ -1296,6 +1448,13 @@ func load_game() -> void:
 			equipped[k] = data.equipped[k]
 	loaded = data.get("loaded", "")
 	rounds = int(data.get("rounds", 0))
+	presents = int(data.get("presents", 0))
+	cocoa_left = float(data.get("cocoa_left", 0.0))
+	if not holiday_active():
+		tips_seen.erase("holiday")  # announce the event again next December
+	holiday_owned = {}
+	for k in data.get("holiday_owned", {}):
+		holiday_owned[k] = true
 	ammo_stock = {}
 	for k in data.get("ammo_stock", {}):
 		ammo_stock[k] = int(data.ammo_stock[k])
@@ -1325,6 +1484,9 @@ func reset_state() -> void:
 	act = 1
 	visit = 0
 	won = false
+	presents = 0
+	holiday_owned = {}
+	cocoa_left = 0.0
 	day_t = 0.15
 	play_time = 0.0
 	shots = 0
