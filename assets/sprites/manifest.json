@@ -1,0 +1,658 @@
+{
+ "shooter_idle": {
+  "file": "res://assets/sprites/shooter_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "shooter_fire": {
+  "file": "res://assets/sprites/shooter_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "shooter_bolt": {
+  "file": "res://assets/sprites/shooter_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_default_idle": {
+  "file": "res://assets/sprites/body_default_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_default_fire": {
+  "file": "res://assets/sprites/body_default_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_default_bolt": {
+  "file": "res://assets/sprites/body_default_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_default_idle": {
+  "file": "res://assets/sprites/arms_default_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_default_fire": {
+  "file": "res://assets/sprites/arms_default_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_default_bolt": {
+  "file": "res://assets/sprites/arms_default_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_club_idle": {
+  "file": "res://assets/sprites/body_club_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_club_fire": {
+  "file": "res://assets/sprites/body_club_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_club_bolt": {
+  "file": "res://assets/sprites/body_club_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_club_idle": {
+  "file": "res://assets/sprites/arms_club_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_club_fire": {
+  "file": "res://assets/sprites/arms_club_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_club_bolt": {
+  "file": "res://assets/sprites/arms_club_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_pro_idle": {
+  "file": "res://assets/sprites/body_pro_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_pro_fire": {
+  "file": "res://assets/sprites/body_pro_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_pro_bolt": {
+  "file": "res://assets/sprites/body_pro_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_pro_idle": {
+  "file": "res://assets/sprites/arms_pro_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_pro_fire": {
+  "file": "res://assets/sprites/arms_pro_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_pro_bolt": {
+  "file": "res://assets/sprites/arms_pro_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_hunter_idle": {
+  "file": "res://assets/sprites/body_hunter_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_hunter_fire": {
+  "file": "res://assets/sprites/body_hunter_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_hunter_bolt": {
+  "file": "res://assets/sprites/body_hunter_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_hunter_idle": {
+  "file": "res://assets/sprites/arms_hunter_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_hunter_fire": {
+  "file": "res://assets/sprites/arms_hunter_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_hunter_bolt": {
+  "file": "res://assets/sprites/arms_hunter_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "body_arctic_idle": {
+  "file": "res://assets/sprites/body_arctic_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "body_arctic_fire": {
+  "file": "res://assets/sprites/body_arctic_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "body_arctic_bolt": {
+  "file": "res://assets/sprites/body_arctic_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "arms_arctic_idle": {
+  "file": "res://assets/sprites/arms_arctic_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "arms_arctic_fire": {
+  "file": "res://assets/sprites/arms_arctic_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "arms_arctic_bolt": {
+  "file": "res://assets/sprites/arms_arctic_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_default_idle": {
+  "file": "res://assets/sprites/rifle_default_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_default_fire": {
+  "file": "res://assets/sprites/rifle_default_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_default_bolt": {
+  "file": "res://assets/sprites/rifle_default_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_walnut_idle": {
+  "file": "res://assets/sprites/rifle_walnut_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_walnut_fire": {
+  "file": "res://assets/sprites/rifle_walnut_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_walnut_bolt": {
+  "file": "res://assets/sprites/rifle_walnut_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_gold_idle": {
+  "file": "res://assets/sprites/rifle_gold_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_gold_fire": {
+  "file": "res://assets/sprites/rifle_gold_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_gold_bolt": {
+  "file": "res://assets/sprites/rifle_gold_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_neon_idle": {
+  "file": "res://assets/sprites/rifle_neon_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_neon_fire": {
+  "file": "res://assets/sprites/rifle_neon_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_neon_bolt": {
+  "file": "res://assets/sprites/rifle_neon_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "rifle_camo_idle": {
+  "file": "res://assets/sprites/rifle_camo_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "rifle_camo_fire": {
+  "file": "res://assets/sprites/rifle_camo_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "rifle_camo_bolt": {
+  "file": "res://assets/sprites/rifle_camo_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_sweatband_idle": {
+  "file": "res://assets/sprites/acc_sweatband_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_sweatband_fire": {
+  "file": "res://assets/sprites/acc_sweatband_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_sweatband_bolt": {
+  "file": "res://assets/sprites/acc_sweatband_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_headband_idle": {
+  "file": "res://assets/sprites/acc_headband_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_headband_fire": {
+  "file": "res://assets/sprites/acc_headband_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_headband_bolt": {
+  "file": "res://assets/sprites/acc_headband_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_shades_idle": {
+  "file": "res://assets/sprites/acc_shades_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_shades_fire": {
+  "file": "res://assets/sprites/acc_shades_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_shades_bolt": {
+  "file": "res://assets/sprites/acc_shades_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_earmuffs_idle": {
+  "file": "res://assets/sprites/acc_earmuffs_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_earmuffs_fire": {
+  "file": "res://assets/sprites/acc_earmuffs_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_earmuffs_bolt": {
+  "file": "res://assets/sprites/acc_earmuffs_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_champcap_idle": {
+  "file": "res://assets/sprites/acc_champcap_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_champcap_fire": {
+  "file": "res://assets/sprites/acc_champcap_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_champcap_bolt": {
+  "file": "res://assets/sprites/acc_champcap_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "acc_gloves_idle": {
+  "file": "res://assets/sprites/acc_gloves_idle.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 2.5,
+  "loop": true
+ },
+ "acc_gloves_fire": {
+  "file": "res://assets/sprites/acc_gloves_fire.png",
+  "w": 72,
+  "h": 28,
+  "frames": 4,
+  "fps": 18,
+  "loop": false
+ },
+ "acc_gloves_bolt": {
+  "file": "res://assets/sprites/acc_gloves_bolt.png",
+  "w": 72,
+  "h": 28,
+  "frames": 5,
+  "fps": 12,
+  "loop": false
+ },
+ "spotter": {
+  "file": "res://assets/sprites/spotter.png",
+  "w": 15,
+  "h": 16,
+  "frames": 2,
+  "fps": 1.2,
+  "loop": true
+ },
+ "coach": {
+  "file": "res://assets/sprites/coach.png",
+  "w": 12,
+  "h": 22,
+  "frames": 2,
+  "fps": 0.9,
+  "loop": true
+ },
+ "muzzle_flash": {
+  "file": "res://assets/sprites/muzzle_flash.png",
+  "w": 14,
+  "h": 9,
+  "frames": 3,
+  "fps": 30,
+  "loop": false
+ },
+ "smoke": {
+  "file": "res://assets/sprites/smoke.png",
+  "w": 18,
+  "h": 18,
+  "frames": 7,
+  "fps": 12,
+  "loop": false
+ },
+ "dust": {
+  "file": "res://assets/sprites/dust.png",
+  "w": 12,
+  "h": 12,
+  "frames": 5,
+  "fps": 14,
+  "loop": false
+ },
+ "sparkle": {
+  "file": "res://assets/sprites/sparkle.png",
+  "w": 7,
+  "h": 7,
+  "frames": 5,
+  "fps": 16,
+  "loop": false
+ },
+ "casing": {
+  "file": "res://assets/sprites/casing.png",
+  "w": 4,
+  "h": 4,
+  "frames": 4,
+  "fps": 18,
+  "loop": true
+ },
+ "windsock": {
+  "file": "res://assets/sprites/windsock.png",
+  "w": 20,
+  "h": 10,
+  "frames": 4,
+  "fps": 6,
+  "loop": true
+ },
+ "windsock_0": {
+  "file": "res://assets/sprites/windsock_0.png",
+  "w": 22,
+  "h": 22,
+  "frames": 4,
+  "fps": 3,
+  "loop": true
+ },
+ "windsock_1": {
+  "file": "res://assets/sprites/windsock_1.png",
+  "w": 22,
+  "h": 22,
+  "frames": 4,
+  "fps": 6,
+  "loop": true
+ },
+ "windsock_2": {
+  "file": "res://assets/sprites/windsock_2.png",
+  "w": 22,
+  "h": 22,
+  "frames": 4,
+  "fps": 10,
+  "loop": true
+ },
+ "grass": {
+  "file": "res://assets/sprites/grass.png",
+  "w": 64,
+  "h": 10,
+  "frames": 2,
+  "fps": 1.5,
+  "loop": true
+ },
+ "grass_desert": {
+  "file": "res://assets/sprites/grass_desert.png",
+  "w": 64,
+  "h": 10,
+  "frames": 2,
+  "fps": 1.2,
+  "loop": true
+ },
+ "tumbleweed": {
+  "file": "res://assets/sprites/tumbleweed.png",
+  "w": 11,
+  "h": 11,
+  "frames": 4,
+  "fps": 10,
+  "loop": true
+ },
+ "grass_alpine": {
+  "file": "res://assets/sprites/grass_alpine.png",
+  "w": 64,
+  "h": 10,
+  "frames": 2,
+  "fps": 1.5,
+  "loop": true
+ },
+ "grass_winter": {
+  "file": "res://assets/sprites/grass_winter.png",
+  "w": 64,
+  "h": 10,
+  "frames": 2,
+  "fps": 0.8,
+  "loop": true
+ }
+}

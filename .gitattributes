@@ -1,0 +1,9 @@
+# Normalize line endings; Godot and the tools expect LF
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.wav binary
+*.ico binary
+*.ttf binary
+*.zip binary

@@ -1,0 +1,18 @@
+# Godot editor cache and imported data (regenerated on open)
+.godot/
+
+# Exported builds and recordings
+builds/
+override.cfg
+
+# Release zips for itch.io (rebuilt from builds/)
+itch/uploads/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.tmp
